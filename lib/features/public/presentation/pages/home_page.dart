@@ -27,9 +27,6 @@ class HomePage extends StatelessWidget {
                       Icons.lightbulb_rounded,
                       color: Colors.amber,
                       size: 48,
-                      shadows: [
-                        Shadow(color: Colors.amberAccent, blurRadius: 15),
-                      ],
                     ),
                     const SizedBox(height: 12),
                     Text(

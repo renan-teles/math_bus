@@ -11,9 +11,9 @@ A ideia surgiu a partir de uma situação cotidiana: o tempo gasto em deslocamen
 
 O **Bus** representa a inspiração original do projeto: a ideia de aproveitar o tempo normalmente gasto em deslocamentos para realizar uma atividade produtiva.
 
-## 🚀 Versão Atual - 1.0.0
+## 🚀 Versão Atual - 1.0.1
 
-A versão **1.0.0** disponibiliza exercícios envolvendo as quatro operações matemáticas básicas:
+A versão **1.0.1** disponibiliza exercícios envolvendo as quatro operações matemáticas básicas:
 
 * ➕ Adição
 * ➖ Subtração
@@ -44,9 +44,8 @@ A aplicação permite praticar:
 Antes de iniciar uma sessão, é possível configurar:
 
 * Quantidade de questões;
-* Valor mínimo dos operandos;
-* Valor máximo dos operandos;
-* Quantidade de operandos.
+* Quantidade de operandos e escolha de unidades decimais.
+
 
 ### Resolução das questões
 
