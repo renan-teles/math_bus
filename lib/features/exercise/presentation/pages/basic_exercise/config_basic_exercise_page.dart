@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:math_bus/features/exercise/domain/exercise/random_operand_generator.dart';
@@ -18,18 +20,39 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
   final _formKey = GlobalKey<FormState>();
 
   final _questionsController = TextEditingController();
-  final _minOperandController = TextEditingController();
-  final _maxOperandController = TextEditingController();
-  final _operandsController = TextEditingController();
+
+  final List<DecimalUnits> _decimalOperands = [
+    DecimalUnits.unit,
+    DecimalUnits.unit,
+  ];
+
+  static const int _minOperands = 2;
+  static const int _maxOperands = 5;
 
   @override
   void dispose() {
     _questionsController.dispose();
-    _minOperandController.dispose();
-    _maxOperandController.dispose();
-    _operandsController.dispose();
-
     super.dispose();
+  }
+
+  void _addOperand() {
+    if (_decimalOperands.length >= _maxOperands) {
+      return;
+    }
+
+    setState(() {
+      _decimalOperands.add(DecimalUnits.unit);
+    });
+  }
+
+  void _removeOperand() {
+    if (_decimalOperands.length <= _minOperands) {
+      return;
+    }
+
+    setState(() {
+      _decimalOperands.removeLast();
+    });
   }
 
   void _startExercise() {
@@ -39,10 +62,9 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
 
     final config = ExerciseConfig(
       questionsQuantity: int.parse(_questionsController.text),
-      minOperand: int.parse(_minOperandController.text),
-      maxOperand: int.parse(_maxOperandController.text),
-      operandsQuantity: int.parse(_operandsController.text),
       operation: widget.operation,
+      random: RandomOperandGenerator(random: Random()),
+      decimalOperands: List.unmodifiable(_decimalOperands),
     );
 
     context.push('/exercises/basic', extra: config);
@@ -52,20 +74,17 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Configurar ${widget.operation.name}')),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
-
           child: Form(
             key: _formKey,
-
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   children: [
-                    Icon(Icons.settings),
+                    const Icon(Icons.settings),
                     const SizedBox(width: 8),
                     Text(
                       'Configurar exercício',
@@ -84,40 +103,69 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
 
                 const SizedBox(height: 32),
 
+                // Quantidade de questões
                 _buildNumberField(
                   controller: _questionsController,
-                  label: 'Quantidade de questões',
+                  label: 'Questões',
                   hint: 'Ex.: 10',
                   validator: _validateQuestionsQuantity,
                 ),
-                const SizedBox(height: 16),
 
-                _buildNumberField(
-                  controller: _operandsController,
-                  label: 'Quantidade de operandos',
-                  hint: 'Ex.: 2',
-                  validator: _validateNumbersQuantity,
+                const SizedBox(height: 32),
+
+                /*
+                //Operadores
+                Row(
+                  children: [
+                    Icon(
+                      Icons.calculate_outlined,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Operadores',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
-
-                _buildNumberField(
-                  controller: _minOperandController,
-                  label: 'Menor operando',
-                  hint: 'Ex.: 1',
-                  validator: _validateOperand,
+                */
+                ...List.generate(
+                  _decimalOperands.length,
+                  (index) => Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: _buildOperandField(index),
+                  ),
                 ),
+
                 const SizedBox(height: 16),
 
-                _buildNumberField(
-                  controller: _maxOperandController,
-                  label: 'Maior operando',
-                  hint: 'Ex.: 10',
-                  validator: _validateOperand,
+                // Adicionar operando
+                OutlinedButton.icon(
+                  onPressed: _decimalOperands.length < _maxOperands
+                      ? _addOperand
+                      : null,
+                  icon: const Icon(Icons.add),
+                  label: const Text('Operando'),
                 ),
-                const SizedBox(height: 24),
+
+                const SizedBox(height: 8),
+
+                // Remover operando
+                OutlinedButton.icon(
+                  onPressed: _decimalOperands.length > _minOperands
+                      ? _removeOperand
+                      : null,
+                  icon: const Icon(Icons.remove),
+                  label: const Text('Operando'),
+                ),
+
+                const SizedBox(height: 32),
 
                 FilledButton.icon(
-                  icon: Icon(Icons.play_arrow),
+                  icon: const Icon(Icons.play_arrow),
                   onPressed: _startExercise,
                   label: const Text('Iniciar Exercício'),
                 ),
@@ -129,6 +177,42 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
     );
   }
 
+  Widget _buildOperandField(int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          '${index + 1}º Operando',
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+        ),
+
+        const SizedBox(height: 8),
+
+        DropdownButtonFormField<DecimalUnits>(
+          initialValue: _decimalOperands[index],
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(16)),
+            ),
+            contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          ),
+          items: DecimalUnits.values.map((unit) {
+            return DropdownMenuItem(value: unit, child: Text(unit.value));
+          }).toList(),
+          onChanged: (value) {
+            if (value == null) return;
+
+            setState(() {
+              _decimalOperands[index] = value;
+            });
+          },
+        ),
+      ],
+    );
+  }
+
   Widget _buildNumberField({
     required TextEditingController controller,
     required String label,
@@ -137,10 +221,8 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
   }) {
     return TextFormField(
       controller: controller,
-
       keyboardType: TextInputType.number,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
@@ -148,13 +230,13 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
           borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
       ),
-
       validator: validator,
     );
   }
 
   String? _validateQuestionsQuantity(String? value) {
-    final quantity = _parseInt(value);
+    final quantity = int.tryParse(value ?? '');
+
     if (quantity == null) {
       return 'Digite um número inteiro válido.';
     }
@@ -162,56 +244,11 @@ class _ConfigExercisePageState extends State<ConfigExercisePage> {
     if (quantity < 1) {
       return 'O valor não deve ser menor que 1.';
     }
+
     if (quantity > 30) {
       return 'O valor não deve ser maior que 30.';
     }
 
     return null;
-  }
-
-  String? _validateNumbersQuantity(String? value) {
-    final quantity = _parseInt(value);
-    if (quantity == null) {
-      return 'Digite um número inteiro válido.';
-    }
-
-    if (quantity <= 1) {
-      return 'O valor deve ser maior que 1.';
-    }
-    if (quantity > 4) {
-      return 'O valor não deve ser maior que 4.';
-    }
-
-    return null;
-  }
-
-  String? _validateOperand(String? value) {
-    final number = _parseInt(value);
-    if (number == null) {
-      return 'Digite um número inteiro válido.';
-    }
-
-    if (number < RandomOperandGenerator.minOperand) {
-      return 'O valor não deve ser menor que ${RandomOperandGenerator.minOperand}.';
-    }
-
-    if (number > RandomOperandGenerator.maxOperand) {
-      return 'O valor não deve ser maior que ${RandomOperandGenerator.maxOperand}.';
-    }
-
-    return null;
-  }
-
-  int? _parseInt(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return null;
-    }
-
-    final number = int.tryParse(value);
-    if (number == null) {
-      return null;
-    }
-
-    return number;
   }
 }

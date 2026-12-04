@@ -31,6 +31,7 @@ class RandomOperandGenerator {
       );
     }
 
+    /*
     if (quantity <= 1) {
       throw ArgumentError('A quantidade de operandos deve ser maior que 1.');
     }
@@ -40,6 +41,7 @@ class RandomOperandGenerator {
         'A quantidade de operandos não deve ser maior que 4.',
       );
     }
+    */
 
     final operands = <int>[];
 

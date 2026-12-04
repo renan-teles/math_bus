@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:math_bus/features/exercise/domain/exercise/answer_validator.dart';
@@ -7,7 +6,6 @@ import 'package:math_bus/features/exercise/domain/exercise/basic/basic_expressio
 import 'package:math_bus/features/exercise/domain/exercise/basic/basic_operation_exercise.dart';
 import 'package:math_bus/features/exercise/domain/exercise/exercise_config.dart';
 import 'package:math_bus/features/exercise/domain/exercise/basic/operation_calculator.dart';
-import 'package:math_bus/features/exercise/domain/exercise/random_operand_generator.dart';
 import 'package:math_bus/features/scratchpad/presentation/widgets/scratchpad_button.dart';
 import 'package:math_bus/shared/presentation/feedback/exercise_feedback_service.dart';
 
@@ -49,7 +47,6 @@ class _BasicExercisePageState extends State<BasicExercisePage> {
   BasicExerciseService _createService() {
     final exercise = BasicOperationExercise(
       calculator: OperationCalculator(),
-      generator: RandomOperandGenerator(random: Random()),
       operation: widget.config.operation,
     );
 
