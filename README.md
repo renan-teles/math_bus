@@ -11,17 +11,6 @@ A ideia surgiu a partir de uma situação cotidiana: o tempo gasto em deslocamen
 
 O **Bus** representa a inspiração original do projeto: a ideia de aproveitar o tempo normalmente gasto em deslocamentos para realizar uma atividade produtiva.
 
-## 🚀 Versão Atual - 1.0.1
-
-A versão **1.0.1** disponibiliza exercícios envolvendo as quatro operações matemáticas básicas:
-
-* ➕ Adição
-* ➖ Subtração
-* ✖️ Multiplicação
-* ➗ Divisão
-
-O usuário pode configurar os exercícios de acordo com suas necessidades e resolver as questões apresentadas pela aplicação.
-
 ## 🎯 Objetivo
 
 O principal objetivo do MathBus é proporcionar uma forma simples e interativa de **praticar matemática básica**.
