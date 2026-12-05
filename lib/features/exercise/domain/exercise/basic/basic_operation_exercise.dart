@@ -8,15 +8,28 @@ class BasicOperationExercise implements Exercise {
   List<int> _operands = [];
 
   final OperationCalculator _calculator;
-  final Operation _operation;
 
-  BasicOperationExercise({required this._calculator, required this._operation});
+  ExerciseConfig? _config;
+
+  BasicOperationExercise({required this._calculator});
 
   @override
-  bool next(ExerciseConfig config) {
+  void setConfig(ExerciseConfig config) {
+    final int quantity = config.questionsQuantity;
+    if (quantity < 1 || quantity > 30) {
+      throw ArgumentError('Quantidade de questões inválida.');
+    }
+
+    _config = config;
+  }
+
+  @override
+  bool next() {
     try {
-      final operands = config.getOperands();
-      final correctAnswer = _calculator.calculate(operands, _operation);
+      _validateConfig();
+
+      final operands = _config!.getOperands();
+      final correctAnswer = _calculator.calculate(operands, _config!.operation);
 
       _operands = List.unmodifiable(operands);
       _correctAnswer = correctAnswer;
@@ -34,5 +47,14 @@ class BasicOperationExercise implements Exercise {
   List<int> getOperands() => _operands;
 
   @override
-  Operation getOperation() => _operation;
+  Operation getOperation() {
+    _validateConfig();
+    return _config!.operation;
+  }
+
+  void _validateConfig() {
+    if (_config == null) {
+      throw ArgumentError('Configuração de exercício não definida.');
+    }
+  }
 }

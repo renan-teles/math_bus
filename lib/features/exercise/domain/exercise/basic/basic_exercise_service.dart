@@ -5,11 +5,8 @@ import 'package:math_bus/features/exercise/domain/exercise/exercise_config.dart'
 
 class BasicExerciseService {
   BasicOperationExercise _exercise;
-
   final AnswerValidator _answerValidator;
   final BasicExpressionFormatter _expressionFormatter;
-
-  ExerciseConfig? _config;
 
   BasicExerciseService({
     required this._exercise,
@@ -22,17 +19,11 @@ class BasicExerciseService {
   }
 
   void setConfig(ExerciseConfig config) {
-    _config = config;
+    _exercise.setConfig(config);
   }
 
   bool next() {
-    final config = _config;
-
-    if (config == null) {
-      throw StateError('Configurações não definidas para exercício.');
-    }
-
-    return _exercise.next(config);
+    return _exercise.next();
   }
 
   String getFormattedExpression() {
