@@ -40,18 +40,12 @@ class _BasicExercisePageState extends State<BasicExercisePage> {
   @override
   void dispose() {
     _answerController.dispose();
-
     super.dispose();
   }
 
   BasicExerciseService _createService() {
-    final exercise = BasicOperationExercise(
-      calculator: OperationCalculator(),
-      operation: widget.config.operation,
-    );
-
     return BasicExerciseService(
-      exercise: exercise,
+      exercise: BasicOperationExercise(calculator: OperationCalculator()),
       answerValidator: AnswerValidator(),
       expressionFormatter: BasicExpressionFormatter(),
     );

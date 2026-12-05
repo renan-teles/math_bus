@@ -115,6 +115,10 @@ class _OperationCard extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: () {
+            if (operation == Operation.division) {
+              context.push('/exercises/config/division');
+              return;
+            }
             context.push('/exercises/config', extra: operation);
           },
           child: Column(
@@ -122,7 +126,6 @@ class _OperationCard extends StatelessWidget {
             children: [
               Icon(icon, size: 48),
               const SizedBox(height: 12),
-
               Text(
                 operation.name,
                 style: Theme.of(
